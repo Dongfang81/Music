@@ -1,0 +1,22 @@
+{
+  "name": "parrot-show-ai-music-prototype",
+  "version": "1.0.0",
+  "description": "AI Music Module Prototype for Parrot Show",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y serve .",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d .",
+    "build": "echo 'Building...'"
+  },
+  "keywords": [
+    "AI",
+    "Music",
+    "Prototype"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
