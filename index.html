@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parrot Show - AI 音乐宇宙</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- 动态背景层 -->
+    <div class="animated-bg"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="app-container">
+        <!-- 全局侧边栏 -->
+        <aside class="global-sidebar">
+            <div class="logo">PARROT SHOW</div>
+
+            <div class="nav-label">主要导航</div>
+            <a href="#" class="global-nav-item">
+                <i class="fas fa-home"></i> 社区首页
+            </a>
+            <a href="#" class="global-nav-item">
+                <i class="fas fa-compass"></i> 发现灵感
+            </a>
+            <a href="#" class="global-nav-item">
+                <i class="fas fa-folder-open"></i> 我的作品
+            </a>
+
+            <div class="nav-label">AI 创作工具</div>
+            <a href="#" class="global-nav-item">
+                <i class="fas fa-paint-brush"></i> AI 绘画
+            </a>
+            <a href="#" class="global-nav-item">
+                <i class="fas fa-video"></i> AI 视频
+            </a>
+            <a href="#" class="global-nav-item active">
+                <i class="fas fa-music"></i> AI 音乐
+            </a>
+
+            <div class="nav-label" style="margin-top: auto;">我的钱包</div>
+            <div class="token-display">
+                <div class="token-icon">💎</div>
+                <span>1,240 代币</span>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <!-- 顶部导航 -->
+            <header class="module-header">
+                <nav class="secondary-nav">
+                    <div class="nav-tab active" data-page="discovery">🌌 音乐宇宙</div>
+                    <div class="nav-tab" data-page="create">🎵 创作工作站</div>
+                    <div class="nav-tab" data-page="collab">🤝 协作广场</div>
+                    <div class="nav-tab" data-page="challenge">🏆 挑战赛</div>
+                    <div class="nav-tab" data-page="market">💰 音色市场</div>
+                </nav>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <div style="position: relative;">
+                        <i class="fas fa-search"
+                            style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="text" placeholder="搜索音乐、创作者..."
+                            style="padding: 8px 12px 8px 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; color: white; width: 240px;">
+                    </div>
+                    <button class="btn-primary ripple" style="padding: 8px 20px;">
+                        <i class="fas fa-plus"></i> 快速创作
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- 页面 1: 音乐星云 (Discovery) -->
+                <section id="page-discovery" class="page active">
+                    <div style="margin-bottom: 32px;">
+                        <h1
+                            style="font-size: 2.5rem; font-weight: 900; margin-bottom: 8px; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            探索音乐宇宙 🌌
+                        </h1>
+                        <p style="color: var(--text-secondary); font-size: 1.1rem;">发现全球创作者的精彩作品</p>
+                    </div>
+
+                    <!-- 热门挑战 Banner -->
+                    <div class="challenge-card" style="margin-bottom: 40px;">
+                        <div class="challenge-badge">
+                            <span>🔥</span> 本周挑战
+                        </div>
+                        <h3 style="font-size: 1.5rem; margin: 16px 0 8px; color: white;">用 Lo-fi 风格重新演绎经典</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">参与即可获得 50 代币，获胜者额外奖励 500 代币 + 专属
+                            NFT 徽章</p>
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn-primary ripple">立即参与</button>
+                            <button
+                                style="padding: 14px 32px; background: rgba(255,255,255,0.1); border: 1px solid var(--border); border-radius: 12px; color: white; cursor: pointer;">
+                                查看作品 (234)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3D 音乐星云 -->
+                    <div style="margin-bottom: 32px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h2 style="font-size: 1.3rem; font-weight: 700;">今日热门星球</h2>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="nav-tab active"
+                                    style="padding: 6px 16px; font-size: 0.85rem;">最新</button>
+                                <button class="nav-tab" style="padding: 6px 16px; font-size: 0.85rem;">最热</button>
+                                <button class="nav-tab" style="padding: 6px 16px; font-size: 0.85rem;">推荐</button>
+                            </div>
+                        </div>
+
+                        <div class="music-galaxy">
+                            <div class="music-orb">
+                                <div class="orb-cover"
+                                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                    <div class="orb-glow"></div>
+                                    <span>🌊</span>
+                                    <div class="orb-play"><i class="fas fa-play"></i></div>
+                                </div>
+                                <div style="padding: 16px;">
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Cybernetic Waves</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+                                        Electronic · @User_A
+                                    </div>
+                                    <div style="display: flex; gap: 8px;">
+                                        <button class="ripple"
+                                            style="flex: 1; padding: 6px; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--neon-purple); border-radius: 8px; color: var(--neon-purple); font-size: 0.8rem; cursor: pointer;">
+                                            🎵 复刻
+                                        </button>
+                                        <button class="ripple"
+                                            style="padding: 6px 12px; background: transparent; border: 1px solid var(--border); border-radius: 8px; color: white; cursor: pointer;">
+                                            <i class="far fa-heart"></i> 234
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="music-orb">
+                                <div class="orb-cover"
+                                    style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <div class="orb-glow"></div>
+                                    <span>🎹</span>
+                                    <div class="orb-play"><i class="fas fa-play"></i></div>
+                                </div>
+                                <div style="padding: 16px;">
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Neo-Classical Night</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+                                        Classical · @Parrot_Fan
+                                    </div>
+                                    <div style="display: flex; gap: 8px;">
+                                        <button class="ripple"
+                                            style="flex: 1; padding: 6px; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--neon-purple); border-radius: 8px; color: var(--neon-purple); font-size: 0.8rem; cursor: pointer;">
+                                            🎵 复刻
+                                        </button>
+                                        <button class="ripple"
+                                            style="padding: 6px 12px; background: transparent; border: 1px solid var(--border); border-radius: 8px; color: white; cursor: pointer;">
+                                            <i class="far fa-heart"></i> 412
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="music-orb">
+                                <div class="orb-cover"
+                                    style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                    <div class="orb-glow"></div>
+                                    <span>🎸</span>
+                                    <div class="orb-play"><i class="fas fa-play"></i></div>
+                                </div>
+                                <div style="padding: 16px;">
+                                    <div style="font-weight: 700; margin-bottom: 4px;">Future Bass Drop</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+                                        Bass · @DJ_Master
+                                    </div>
+                                    <div style="display: flex; gap: 8px;">
+                                        <button class="ripple"
+                                            style="flex: 1; padding: 6px; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--neon-purple); border-radius: 8px; color: var(--neon-purple); font-size: 0.8rem; cursor: pointer;">
+                                            🎵 复刻
+                                        </button>
+                                        <button class="ripple"
+                                            style="padding: 6px 12px; background: transparent; border: 1px solid var(--border); border-radius: 8px; color: white; cursor: pointer;">
+                                            <i class="far fa-heart"></i> 567
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 页面 2: 创作工作站 -->
+                <section id="page-create" class="page">
+                    <h1 style="font-size: 2rem; margin-bottom: 24px;">🎵 AI 创作工作站</h1>
+
+                    <div style="display: grid; grid-template-columns: 1fr 320px; gap: 24px;">
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 20px; font-size: 1.1rem;">创作灵感</h3>
+                            <textarea class="input-field" rows="6"
+                                placeholder="描述你想创作的音乐...&#10;例如：一首充满未来感的赛博朋克电子乐，带有忧郁的合成器旋律和强劲的鼓点"></textarea>
+
+                            <div style="margin-top: 20px;">
+                                <label
+                                    style="display: block; margin-bottom: 12px; color: var(--text-secondary); font-size: 0.9rem;">风格选择</label>
+                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                    <button class="nav-tab active" style="padding: 8px 16px;">赛博朋克</button>
+                                    <button class="nav-tab" style="padding: 8px 16px;">蒸汽波</button>
+                                    <button class="nav-tab" style="padding: 8px 16px;">Lo-fi</button>
+                                    <button class="nav-tab" style="padding: 8px 16px;">爵士</button>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary ripple" style="width: 100%; margin-top: 24px; padding: 16px;">
+                                <i class="fas fa-magic"></i> 立即生成 (消耗 10 代币)
+                            </button>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 16px; font-size: 1rem;">音色工作室</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+                                混合不同音色，创造独特风格
+                            </p>
+
+                            <div
+                                style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px; margin-bottom: 16px;">
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.85rem;">
+                                    <span>音色 A: 甜美</span>
+                                    <span style="color: var(--neon-purple);">50%</span>
+                                    <span>音色 B: 磁性</span>
+                                </div>
+                                <input type="range" style="width: 100%;" min="0" max="100" value="50">
+                            </div>
+
+                            <div class="token-display" style="width: 100%; justify-content: center;">
+                                <i class="fas fa-store"></i>
+                                <span>访问音色市场</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 页面 3: 协作广场 -->
+                <section id="page-collab" class="page">
+                    <h1 style="font-size: 2rem; margin-bottom: 24px;">🤝 协作创作广场</h1>
+
+                    <div class="glass-card"
+                        style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);">
+                        <h3 style="margin-bottom: 12px;">🎬 创作接力墙</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                            发起或加入协作项目，与全球创作者共同完成作品
+                        </p>
+                        <button class="btn-primary ripple">+ 发起新的协作</button>
+                    </div>
+
+                    <div style="display: grid; gap: 20px;">
+                        <div class="glass-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                                <div>
+                                    <div class="challenge-badge"
+                                        style="background: rgba(6, 182, 212, 0.1); border-color: var(--neon-cyan); color: var(--neon-cyan); margin-bottom: 12px;">
+                                        征集中
+                                    </div>
+                                    <h3 style="font-size: 1.2rem; margin-bottom: 8px;">需要一个史诗级 Chorus！</h3>
+                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                                        我已经完成了 Intro 和 Verse，现在需要有人帮我创作一个震撼的副歌部分
+                                    </p>
+                                </div>
+                                <div class="token-display" style="background: rgba(16, 185, 129, 0.2);">
+                                    +100 💎
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 12px; margin-top: 16px;">
+                                <button class="btn-primary ripple" style="flex: 1;">接受挑战</button>
+                                <button class="ripple"
+                                    style="padding: 14px 24px; background: transparent; border: 1px solid var(--border); border-radius: 12px; color: white; cursor: pointer;">
+                                    <i class="fas fa-play"></i> 试听
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 页面 4: 挑战赛 -->
+                <section id="page-challenge" class="page">
+                    <h1 style="font-size: 2rem; margin-bottom: 24px;">🏆 音乐挑战赛</h1>
+
+                    <div style="display: grid; gap: 24px;">
+                        <div class="challenge-card">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <div style="flex: 1;">
+                                    <div class="challenge-badge">本周挑战</div>
+                                    <h2 style="font-size: 1.8rem; margin: 16px 0;">Lo-fi 经典重演</h2>
+                                    <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                                        用 Lo-fi 风格重新演绎一首你喜欢的经典歌曲
+                                    </p>
+                                    <div style="display: flex; gap: 24px; margin-bottom: 20px;">
+                                        <div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">奖池</div>
+                                            <div style="font-size: 1.5rem; font-weight: 700; color: var(--neon-green);">
+                                                2,500 代币</div>
+                                        </div>
+                                        <div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">参与者</div>
+                                            <div style="font-size: 1.5rem; font-weight: 700;">234 人</div>
+                                        </div>
+                                        <div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">剩余时间</div>
+                                            <div
+                                                style="font-size: 1.5rem; font-weight: 700; color: var(--neon-orange);">
+                                                3 天</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-primary ripple" style="padding: 16px 40px;">
+                                <i class="fas fa-trophy"></i> 立即参赛
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 页面 5: 音色市场 -->
+                <section id="page-market" class="page">
+                    <h1 style="font-size: 2rem; margin-bottom: 24px;">💰 音色交易市场</h1>
+
+                    <div class="glass-card"
+                        style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="margin-bottom: 8px;">开始交易优质音色</h3>
+                                <p style="color: var(--text-secondary);">使用代币购买专业音色模型，或出售你的创作</p>
+                            </div>
+                            <button class="btn-primary ripple">+ 上架音色</button>
+                        </div>
+                    </div>
+
+                    <div class="music-galaxy">
+                        <div class="glass-card">
+                            <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                                <div
+                                    style="width: 80px; height: 80px; border-radius: 12px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                                    🎤
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 700; margin-bottom: 4px;">空灵女声 Pro</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px;">
+                                        @VoiceMaster
+                                    </div>
+                                    <div style="display: flex; gap: 8px;">
+                                        <div class="token-display" style="padding: 4px 12px; font-size: 0.85rem;">
+                                            💎 150
+                                        </div>
+                                        <span style="font-size: 0.85rem; color: var(--text-muted);">已售 234 次</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-primary ripple" style="width: 100%; padding: 10px;">购买音色</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
